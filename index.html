@@ -878,7 +878,7 @@
 
             <label for="serialInput" style="display:block;font-size:12px;font-weight:700;color:var(--sand);margin-bottom:7px;" data-i18n="serialInputLbl">Kavanoz Seri Kodu</label>
             <div class="input-wrap">
-              <input id="serialInput" type="text" maxlength="64" placeholder="ERF-XXXX-XXXX-XXXX" oninput="updateHashPreview()" onkeydown="if(event.key==='Enter') verifyProduct()" />
+              <input id="serialInput" type="text" maxlength="64" autocomplete="off" placeholder="ERF-XXXX-XXXX-XXXX" oninput="updateHashPreview()" onkeydown="if(event.key==='Enter') verifyProduct()" />
               <button id="serialClearBtn" class="input-clear-btn hidden" type="button" data-i18n-title="clearBtnTitle" title="Temizle" onclick="clearSerialInput()">✕</button>
             </div>
 
@@ -980,7 +980,7 @@
           <div class="grid-2" style="gap:12px;">
             <div class="form-group">
               <label data-i18n="lblProducerName">Üretici / Kooperatif Üyesi Adı</label>
-              <input id="newProducer" type="text" maxlength="128" data-i18n-placeholder="phProducerName" placeholder="Örn: Erfelek Arıcılar Kooperatifi" />
+              <input id="newProducer" type="text" maxlength="128" autocomplete="off" data-i18n-placeholder="phProducerName" placeholder="Örn: Erfelek Arıcılar Kooperatifi" />
             </div>
             <div class="form-group">
               <label data-i18n="lblSiteUrl">Kilitli Doğrulama Adresi (Otomatik QR Linki)</label>
@@ -1352,7 +1352,7 @@
   <script>
     const DEFAULT_CONTRACT_ADDR = '0x04827bdf83aec2e703d0d0d4ff3403fc3fbc0d15';
     const DEFAULT_RPC_URL = 'https://ethereum-sepolia-rpc.publicnode.com';
-    const DEFAULT_SITE_URL = 'https://erfelek-kestane-bali.netlify.app/';
+    const DEFAULT_SITE_URL = 'https://yatugaa.github.io/erfelek-kestane-bali/';
     const RELAYER_PRIVATE_KEY = '0x5a41b58f96147516f00c1c21800476e9d7bb53b477f1ecfa89709a1de152df5f';
     const FIREBASE_DB_URL = 'https://erfelek-bal-default-rtdb.europe-west1.firebasedatabase.app';
     const MASTER_AUTH_DIGEST = '58ea3556887957de4d1c20b1e0435c412d38be30de48e26b826b4f11361dfab7';
@@ -2138,6 +2138,7 @@
     let selectedExplorerSerials = new Set();
     let contractPaused = false;
     let html5QrScanner = null;
+    let qrScanLocked = false;
     let isVerifying = false;
     let isMinting = false;
     let isSubmittingReport = false;
@@ -2676,12 +2677,15 @@
         showToast(L('Kamera tarayıcı kütüphanesi yüklenemedi (internet gerekir).', 'Camera scanner library failed to load (internet required).', 'No se pudo cargar el escáner de cámara (requiere internet).'), 'err');
         return;
       }
+      qrScanLocked = false;
       wrap.classList.remove('hidden');
       html5QrScanner = new Html5Qrcode('cameraReader');
       html5QrScanner.start(
         { facingMode: 'environment' },
         { fps: 10, qrbox: { width: 220, height: 220 } },
         (decodedText) => {
+          if (qrScanLocked) return;
+          qrScanLocked = true;
           stopCameraScanner();
           let code = decodedText.trim();
           try {
@@ -2689,24 +2693,27 @@
             if (u.searchParams.get('seri')) code = u.searchParams.get('seri');
           } catch (_) {}
           code = sanitizeSerial(code);
-          if (!code) return;
+          if (!code) { qrScanLocked = false; return; }
           showQrBanner(code);
           document.getElementById('serialInput').value = code;
           updateHashPreview();
-          verifyProduct();
+          verifyProduct({ isAutoScan: false });
         },
         () => {}
       ).catch(err => {
+        qrScanLocked = false;
         showToast(L('Kamera başlatılamadı (HTTPS ve kamera izni gerekir): ', 'Unable to start camera (HTTPS and permission required): ', 'No se pudo iniciar la cámara (requiere HTTPS y permiso): ') + err, 'err', 5000);
         wrap.classList.add('hidden');
       });
     }
 
     function stopCameraScanner() {
+      qrScanLocked = true;
       document.getElementById('cameraReaderWrap').classList.add('hidden');
       if (html5QrScanner) {
-        html5QrScanner.stop().then(() => html5QrScanner.clear()).catch(() => {});
+        const scannerRef = html5QrScanner;
         html5QrScanner = null;
+        scannerRef.stop().then(() => scannerRef.clear()).catch(() => {});
       }
     }
 
@@ -2931,6 +2938,10 @@
         showToast(L('Lütfen üretici adını girin.', 'Please enter producer name.', 'Por favor ingrese el nombre del productor.'), 'err');
         return;
       }
+      if (/^ERF-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/i.test(producer)) {
+        showToast(L('Üretici adı kutusuna seri kodu girilmiş. Lütfen gerçek üretici/kooperatif adını yazın.', 'A serial code was entered in the producer name field. Please enter the producer name.', 'Se introdujo un código de serie en el campo del productor. Ingrese el nombre del productor.'), 'err', 5000);
+        return;
+      }
 
       isMinting = true;
       document.getElementById('mintBtn').disabled = true;
@@ -3152,8 +3163,9 @@
         </div>`;
     }
 
-    async function verifyProduct() {
+    async function verifyProduct(opts = {}) {
       if (isVerifying) return;
+      const isAutoScan = Boolean(opts && opts.isAutoScan);
       const code = sanitizeSerial(document.getElementById('serialInput').value);
       const box = document.getElementById('verifyResult');
       if (!code) return;
@@ -3161,6 +3173,8 @@
       updateHashPreview();
       isVerifying = true;
       setPipelineState(['done', 'active', '', '']);
+
+      const dedupWindowMs = isAutoScan ? 8000 : 1200;
 
       try {
         if (isLiveChain()) {
@@ -3177,10 +3191,15 @@
             if (!chainRegistered && !fbJar) {
               const localItem = inventory.find(x => x.serial.toUpperCase() === code);
               if (localItem) {
-                localItem.scans += 1;
-                if (localItem.scans === 1) localItem.firstScanAt = formatNowStr();
-                saveState();
-                renderExplorer();
+                const nowMsLocal = Date.now();
+                const isDupLocal = localItem.scans > 0 && localItem.lastScanTs && (nowMsLocal - Number(localItem.lastScanTs) < dedupWindowMs);
+                if (!isDupLocal) {
+                  localItem.scans += 1;
+                  localItem.lastScanTs = nowMsLocal;
+                  if (localItem.scans === 1) localItem.firstScanAt = formatNowStr();
+                  saveState();
+                  renderExplorer();
+                }
                 setPipelineState(['done', 'done', 'done', localItem.scans > 1 || localItem.canceled ? 'warn' : 'done']);
                 renderVerificationCard(code, localItem, false);
                 return;
@@ -3217,29 +3236,51 @@
               return;
             }
 
-            const prevScan = chainScans[code] || { count: 0, firstScanAt: null };
+            const prevScan = chainScans[code] || { count: 0, firstScanAt: null, lastScanTs: 0 };
             const onChainCount = chainRegistered ? Number(bal.okumaSayisi) : 0;
             const fbCount = fbJar ? Number(fbJar.scans || 0) : 0;
-            const nextCount = Math.max(onChainCount, fbCount, prevScan.count) + 1;
+            const currentCount = Math.max(onChainCount, fbCount, prevScan.count);
+            const lastScanTs = Math.max(Number((fbJar && fbJar.lastScanTs) || 0), Number(prevScan.lastScanTs || 0));
+            const nowMs = Date.now();
+            const isDuplicateBurst = currentCount > 0 && lastScanTs > 0 && (nowMs - lastScanTs) < dedupWindowMs;
+
+            const existingLocal = inventory.find(x => x.serial.toUpperCase() === code);
+            const finalTx = txHash || safeTxHash(existingLocal && existingLocal.txHash);
             const firstScanAt =
               (chainRegistered && Number(bal.ilkOkumaZamani) > 0 ? new Date(Number(bal.ilkOkumaZamani) * 1000).toLocaleString(activeLocale()) : null) ||
               (fbJar && fbJar.firstScanAt) || prevScan.firstScanAt || formatNowStr();
 
-            chainScans[code] = { count: nextCount, firstScanAt };
-            const existingLocal = inventory.find(x => x.serial.toUpperCase() === code);
-            const finalTx = txHash || safeTxHash(existingLocal && existingLocal.txHash);
+            if (isDuplicateBurst) {
+              chainScans[code] = { count: currentCount, firstScanAt, lastScanTs };
+              if (existingLocal) {
+                existingLocal.scans = currentCount;
+                existingLocal.firstScanAt = firstScanAt;
+                if (finalTx) existingLocal.txHash = finalTx;
+              }
+              saveState();
+              setPipelineState(['done', 'done', 'done', currentCount > 1 ? 'warn' : 'done']);
+              renderVerificationCard(code, {
+                producer, year, origin, txHash: finalTx || null,
+                scans: currentCount, firstScanAt, canceled: false, lab: labObj
+              }, true);
+              return;
+            }
+
+            const nextCount = currentCount + 1;
+            chainScans[code] = { count: nextCount, firstScanAt, lastScanTs: nowMs };
             if (existingLocal) {
               existingLocal.scans = nextCount;
               existingLocal.firstScanAt = firstScanAt;
+              existingLocal.lastScanTs = nowMs;
               if (finalTx) existingLocal.txHash = finalTx;
             }
             saveState();
 
             await fbPatchJar(code, {
               serial: code, producer, year, origin,
-              scans: nextCount, firstScanAt, canceled: false,
+              scans: nextCount, firstScanAt, lastScanTs: nowMs, canceled: false,
               txHash: finalTx || null,
-              createdAt: (fbJar && fbJar.createdAt) || (existingLocal && existingLocal.createdAt) || Date.now(),
+              createdAt: (fbJar && fbJar.createdAt) || (existingLocal && existingLocal.createdAt) || nowMs,
               lab: labObj
             });
 
@@ -3276,10 +3317,15 @@
           return;
         }
 
-        item.scans += 1;
-        if (item.scans === 1) item.firstScanAt = formatNowStr();
-        saveState();
-        renderExplorer(true);
+        const nowMsLocal = Date.now();
+        const isDupLocal = item.scans > 0 && item.lastScanTs && (nowMsLocal - Number(item.lastScanTs) < dedupWindowMs);
+        if (!isDupLocal) {
+          item.scans += 1;
+          item.lastScanTs = nowMsLocal;
+          if (item.scans === 1) item.firstScanAt = formatNowStr();
+          saveState();
+          renderExplorer(true);
+        }
         setPipelineState(['done', 'done', 'done', item.scans > 1 || item.canceled ? 'warn' : 'done']);
         renderVerificationCard(code, item, false);
       } finally {
@@ -3991,10 +4037,29 @@
     if (urlSeri) {
       const cleanCode = sanitizeSerial(urlSeri);
       if (cleanCode) {
+        try {
+          window.history.replaceState({}, '', window.location.pathname);
+        } catch (_) {}
         showQrBanner(cleanCode);
         document.getElementById('serialInput').value = cleanCode;
         updateHashPreview();
-        verifyProduct();
+
+        let autoVerifyStarted = false;
+        const runVisibleAutoVerify = () => {
+          if (autoVerifyStarted) return;
+          if (document.prerendering || document.visibilityState !== 'visible') return;
+          autoVerifyStarted = true;
+          document.removeEventListener('visibilitychange', runVisibleAutoVerify);
+          document.removeEventListener('prerenderingchange', runVisibleAutoVerify);
+          verifyProduct({ isAutoScan: true });
+        };
+
+        if (!document.prerendering && document.visibilityState === 'visible') {
+          runVisibleAutoVerify();
+        } else {
+          document.addEventListener('visibilitychange', runVisibleAutoVerify);
+          document.addEventListener('prerenderingchange', runVisibleAutoVerify);
+        }
       }
     }
   </script>
