@@ -3174,7 +3174,7 @@
       isVerifying = true;
       setPipelineState(['done', 'active', '', '']);
 
-      const dedupWindowMs = isAutoScan ? 8000 : 1200;
+      const dedupWindowMs = isAutoScan ? 3000 : 1000;
 
       try {
         if (isLiveChain()) {
