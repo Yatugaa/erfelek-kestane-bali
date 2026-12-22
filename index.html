@@ -1010,13 +1010,23 @@
             <div class="grid-2" style="gap:12px;">
               <div class="form-group" style="margin-bottom:4px;">
                 <label><span data-i18n="lblProlin">Prolin (mg/kg)</span> <span style="color:var(--silver-muted);font-weight:400;">[300 – 5000]</span></label>
-                <input id="labProlin" type="number" step="1" min="300" max="5000" value="685" oninput="validateLabInputs()" />
+                <input id="labProlin" type="number" step="0.1" min="300" max="5000" value="685" oninput="validateLabInputs()" />
                 <div id="errProlin" class="field-err"></div>
               </div>
               <div class="form-group" style="margin-bottom:4px;">
-                <label><span data-i18n="lblNem">Nem Oranı (%)</span> <span style="color:var(--silver-muted);font-weight:400;">[10 – 20]</span></label>
-                <input id="labNem" type="number" step="0.1" min="10" max="20" value="17.2" oninput="validateLabInputs()" />
-                <div id="errNem" class="field-err"></div>
+                <label><span data-i18n="lblPolen">Kestane Poleni (%)</span> <span style="color:var(--silver-muted);font-weight:400;">[70 – 100]</span></label>
+                <input id="labPolen" type="number" step="1" min="70" max="100" value="84" oninput="validateLabInputs()" />
+                <div id="errPolen" class="field-err"></div>
+              </div>
+              <div class="form-group" style="margin-bottom:4px;">
+                <label><span data-i18n="lblIletkenlik">Elektriksel İletkenlik (mS/cm)</span> <span style="color:var(--silver-muted);font-weight:400;">[0.8 – 3.0]</span></label>
+                <input id="labIletkenlik" type="number" step="0.01" min="0.8" max="3.0" value="1.25" oninput="validateLabInputs()" />
+                <div id="errIletkenlik" class="field-err"></div>
+              </div>
+              <div class="form-group" style="margin-bottom:4px;">
+                <label><span data-i18n="lblDiastaz">Diastaz Sayısı</span> <span style="color:var(--silver-muted);font-weight:400;">[8 – 120]</span></label>
+                <input id="labDiastaz" type="number" step="0.1" min="8" max="120" value="24.5" oninput="validateLabInputs()" />
+                <div id="errDiastaz" class="field-err"></div>
               </div>
               <div class="form-group" style="margin-bottom:4px;">
                 <label><span data-i18n="lblHmf">HMF Saflık (mg/kg)</span> <span style="color:var(--silver-muted);font-weight:400;">[0 – 40]</span></label>
@@ -1024,9 +1034,19 @@
                 <div id="errHmf" class="field-err"></div>
               </div>
               <div class="form-group" style="margin-bottom:4px;">
-                <label><span data-i18n="lblPolen">Kestane Poleni (%)</span> <span style="color:var(--silver-muted);font-weight:400;">[70 – 100]</span></label>
-                <input id="labPolen" type="number" step="1" min="70" max="100" value="84" oninput="validateLabInputs()" />
-                <div id="errPolen" class="field-err"></div>
+                <label><span data-i18n="lblNem">Nem Oranı (%)</span> <span style="color:var(--silver-muted);font-weight:400;">[10 – 20]</span></label>
+                <input id="labNem" type="number" step="0.1" min="10" max="20" value="17.2" oninput="validateLabInputs()" />
+                <div id="errNem" class="field-err"></div>
+              </div>
+              <div class="form-group" style="margin-bottom:4px;">
+                <label><span data-i18n="lblSakkaroz">Sakkaroz (g/100g)</span> <span style="color:var(--silver-muted);font-weight:400;">[0 – 5]</span></label>
+                <input id="labSakkaroz" type="number" step="0.1" min="0" max="5" value="0.5" oninput="validateLabInputs()" />
+                <div id="errSakkaroz" class="field-err"></div>
+              </div>
+              <div class="form-group" style="margin-bottom:4px;">
+                <label><span data-i18n="lblFruktozGlukoz">Fruktoz + Glukoz (g/100g)</span> <span style="color:var(--silver-muted);font-weight:400;">[60 – 100]</span></label>
+                <input id="labFruktozGlukoz" type="number" step="0.1" min="60" max="100" value="68.3" oninput="validateLabInputs()" />
+                <div id="errFruktozGlukoz" class="field-err"></div>
               </div>
             </div>
           </div>
@@ -1806,9 +1826,13 @@
         catSiteAdmin: 'Site Admini (Sınırsız Kavanoz, Üretici, İhbar, Öneri & Log)',
         phProducerName: 'Örn: Erfelek Arıcılar Kooperatifi',
         lblProlin: 'Prolin (mg/kg)',
-        lblNem: 'Nem Oranı (%)',
-        lblHmf: 'HMF Saflık (mg/kg)',
         lblPolen: 'Kestane Poleni (%)',
+        lblIletkenlik: 'Elektriksel İletkenlik (mS/cm)',
+        lblDiastaz: 'Diastaz Sayısı',
+        lblHmf: 'HMF Saflık (mg/kg)',
+        lblNem: 'Nem Oranı (%)',
+        lblSakkaroz: 'Sakkaroz (g/100g)',
+        lblFruktozGlukoz: 'Fruktoz + Glukoz (g/100g)',
         footerSchool: 'Sinop Anadolu Lisesi',
         footerProj: 'TÜBİTAK 2204-A Blokzincir Tabanlı Tek Kullanımlık Dijital Mühür Prototipi',
         cancelBtn: 'Vazgeç',
@@ -1949,9 +1973,13 @@
         catSiteAdmin: 'Site Admin (Unlimited Jars, Producers, Reports, Suggestions & Logs)',
         phProducerName: 'e.g. Erfelek Beekeepers Cooperative',
         lblProlin: 'Proline (mg/kg)',
-        lblNem: 'Moisture (%)',
-        lblHmf: 'HMF Purity (mg/kg)',
         lblPolen: 'Chestnut Pollen (%)',
+        lblIletkenlik: 'Electrical Conductivity (mS/cm)',
+        lblDiastaz: 'Diastase Number',
+        lblHmf: 'HMF Purity (mg/kg)',
+        lblNem: 'Moisture (%)',
+        lblSakkaroz: 'Sucrose (g/100g)',
+        lblFruktozGlukoz: 'Fructose + Glucose (g/100g)',
         footerSchool: 'Sinop Anatolian High School',
         footerProj: 'TUBITAK 2204-A Blockchain-Based Single-Use Digital Seal Prototype',
         cancelBtn: 'Cancel',
@@ -2092,9 +2120,13 @@
         catSiteAdmin: 'Admin del Sitio (Tarros Ilimitados, Productores, Reportes, Sugerencias y Registros)',
         phProducerName: 'Ej.: Cooperativa de Apicultores de Erfelek',
         lblProlin: 'Prolina (mg/kg)',
-        lblNem: 'Humedad (%)',
-        lblHmf: 'Pureza HMF (mg/kg)',
         lblPolen: 'Polen de Castaño (%)',
+        lblIletkenlik: 'Conductividad Eléctrica (mS/cm)',
+        lblDiastaz: 'Índice de Diastasa',
+        lblHmf: 'Pureza HMF (mg/kg)',
+        lblNem: 'Humedad (%)',
+        lblSakkaroz: 'Sacarosa (g/100g)',
+        lblFruktozGlukoz: 'Fructosa + Glucosa (g/100g)',
         footerSchool: 'Escuela Secundaria Anatolian de Sinop',
         footerProj: 'Prototipo TUBITAK 2204-A de Sello Digital Blockchain de Un Solo Uso',
         cancelBtn: 'Cancelar',
@@ -2718,30 +2750,68 @@
     }
 
     /* ==================== LAB COMPLIANCE & ROLES ==================== */
-    function checkLabCompliance(pr, nm, hm, pl) {
+    function checkLabCompliance(pr, nm, hm, pl, el, di, sk, fg) {
       const p = Number(pr), n = Number(nm), h = Number(hm), po = Number(pl);
+      const hasEl = el !== undefined && el !== null && el !== '';
+      const hasDi = di !== undefined && di !== null && di !== '';
+      const hasSk = sk !== undefined && sk !== null && sk !== '';
+      const hasFg = fg !== undefined && fg !== null && fg !== '';
+      const e = hasEl ? Number(el) : null;
+      const d = hasDi ? Number(di) : null;
+      const s = hasSk ? Number(sk) : null;
+      const f = hasFg ? Number(fg) : null;
+
       const okProlin = Number.isFinite(p) && p >= 300 && p <= 5000;
-      const okNem = Number.isFinite(n) && n >= 10 && n <= 20;
-      const okHmf = Number.isFinite(h) && h >= 0 && h <= 40;
       const okPolen = Number.isFinite(po) && po >= 70 && po <= 100;
-      return { allOk: okProlin && okNem && okHmf && okPolen, okProlin, okNem, okHmf, okPolen, p, n, h, po };
+      const okIletkenlik = !hasEl || (Number.isFinite(e) && e >= 0.8 && e <= 3.0);
+      const okDiastaz = !hasDi || (Number.isFinite(d) && d >= 8 && d <= 120);
+      const okHmf = Number.isFinite(h) && h >= 0 && h <= 40;
+      const okNem = Number.isFinite(n) && n >= 10 && n <= 20;
+      const okSakkaroz = !hasSk || (Number.isFinite(s) && s >= 0 && s <= 5);
+      const okFruktozGlukoz = !hasFg || (Number.isFinite(f) && f >= 60 && f <= 100);
+
+      return {
+        allOk: okProlin && okPolen && okIletkenlik && okDiastaz && okHmf && okNem && okSakkaroz && okFruktozGlukoz,
+        okProlin, okPolen, okIletkenlik, okDiastaz, okHmf, okNem, okSakkaroz, okFruktozGlukoz,
+        hasEl, hasDi, hasSk, hasFg,
+        p, n, h, po, e, d, s, f
+      };
     }
 
     function validateLabInputs() {
       const prEl = document.getElementById('labProlin');
-      const nmEl = document.getElementById('labNem');
-      const hmEl = document.getElementById('labHmf');
       const plEl = document.getElementById('labPolen');
-      const res = checkLabCompliance(prEl.value, nmEl.value, hmEl.value, plEl.value);
+      const elEl = document.getElementById('labIletkenlik');
+      const diEl = document.getElementById('labDiastaz');
+      const hmEl = document.getElementById('labHmf');
+      const nmEl = document.getElementById('labNem');
+      const skEl = document.getElementById('labSakkaroz');
+      const fgEl = document.getElementById('labFruktozGlukoz');
+
+      const res = checkLabCompliance(
+        prEl.value, nmEl.value, hmEl.value, plEl.value,
+        elEl.value === '' ? NaN : elEl.value,
+        diEl.value === '' ? NaN : diEl.value,
+        skEl.value === '' ? NaN : skEl.value,
+        fgEl.value === '' ? NaN : fgEl.value
+      );
 
       prEl.classList.toggle('input-invalid', !res.okProlin);
       document.getElementById('errProlin').textContent = res.okProlin ? '' : L('300 – 5000 mg/kg aralığında olmalı', 'Must be 300 – 5000 mg/kg', 'Debe estar entre 300 y 5000 mg/kg');
-      nmEl.classList.toggle('input-invalid', !res.okNem);
-      document.getElementById('errNem').textContent = res.okNem ? '' : L('%10 – %20 aralığında olmalı', 'Must be 10% – 20%', 'Debe estar entre 10% y 20%');
-      hmEl.classList.toggle('input-invalid', !res.okHmf);
-      document.getElementById('errHmf').textContent = res.okHmf ? '' : L('0 – 40 mg/kg aralığında olmalı', 'Must be 0 – 40 mg/kg', 'Debe estar entre 0 y 40 mg/kg');
       plEl.classList.toggle('input-invalid', !res.okPolen);
       document.getElementById('errPolen').textContent = res.okPolen ? '' : L('%70 – %100 aralığında olmalı', 'Must be 70% – 100%', 'Debe estar entre 70% y 100%');
+      elEl.classList.toggle('input-invalid', !res.okIletkenlik);
+      document.getElementById('errIletkenlik').textContent = res.okIletkenlik ? '' : L('Kestane balı için 0.8 – 3.0 mS/cm olmalı', 'Must be 0.8 – 3.0 mS/cm for chestnut honey', 'Debe estar entre 0.8 y 3.0 mS/cm');
+      diEl.classList.toggle('input-invalid', !res.okDiastaz);
+      document.getElementById('errDiastaz').textContent = res.okDiastaz ? '' : L('8 – 120 aralığında olmalı', 'Must be 8 – 120', 'Debe estar entre 8 y 120');
+      hmEl.classList.toggle('input-invalid', !res.okHmf);
+      document.getElementById('errHmf').textContent = res.okHmf ? '' : L('0 – 40 mg/kg aralığında olmalı', 'Must be 0 – 40 mg/kg', 'Debe estar entre 0 y 40 mg/kg');
+      nmEl.classList.toggle('input-invalid', !res.okNem);
+      document.getElementById('errNem').textContent = res.okNem ? '' : L('%10 – %20 aralığında olmalı', 'Must be 10% – 20%', 'Debe estar entre 10% y 20%');
+      skEl.classList.toggle('input-invalid', !res.okSakkaroz);
+      document.getElementById('errSakkaroz').textContent = res.okSakkaroz ? '' : L('0 – 5 g/100g aralığında olmalı', 'Must be 0 – 5 g/100g', 'Debe estar entre 0 y 5 g/100g');
+      fgEl.classList.toggle('input-invalid', !res.okFruktozGlukoz);
+      document.getElementById('errFruktozGlukoz').textContent = res.okFruktozGlukoz ? '' : L('60 – 100 g/100g aralığında olmalı', 'Must be 60 – 100 g/100g', 'Debe estar entre 60 y 100 g/100g');
 
       updateMintButtonState(res.allOk);
       return res;
@@ -2955,7 +3025,7 @@
             origin: 'Sinop / Erfelek (Tescilli)',
             scans: 0, firstScanAt: null, canceled: false, txHash: null, chainReverted: false,
             createdAt: nowTs + i, createdBy: currentUser.nick,
-            lab: { prolin: labCheck.p, nem: labCheck.n, hmf: labCheck.h, polen: labCheck.po }
+            lab: { prolin: labCheck.p, polen: labCheck.po, iletkenlik: labCheck.e, diastaz: labCheck.d, hmf: labCheck.h, nem: labCheck.n, sakkaroz: labCheck.s, fruktozGlukoz: labCheck.f }
           };
           inventory.unshift(item);
           serialPool.add(serial);
@@ -3123,10 +3193,79 @@
 
     function renderLabHtml(lab) {
       if (!lab) return '';
-      const check = checkLabCompliance(lab.prolin, lab.nem, lab.hmf, lab.polen);
+      const check = checkLabCompliance(
+        lab.prolin, lab.nem, lab.hmf, lab.polen,
+        lab.iletkenlik, lab.diastaz, lab.sakkaroz, lab.fruktozGlukoz
+      );
       const badgeHtml = check.allOk
         ? `<span class="lab-badge-ok">✓ ${L("Türk Gıda Kodeksi Bal Tebliği'ne Uygun", 'Compliant with Turkish Food Codex', 'Conforme a la Normativa Alimentaria')}</span>`
         : `<span class="lab-badge-fail">✕ ${L("Türk Gıda Kodeksi'ne Uygun Değil!", 'Non-Compliant with Codex!', '¡No Conforme con la Normativa!')}</span>`;
+
+      const cards = [
+        `<div class="lab-metric ${check.okProlin ? '' : 'fail'}">
+          <div class="meta-label">${L('Prolin', 'Proline', 'Prolina')}</div>
+          <div class="lab-val" style="color:${check.okProlin ? 'var(--ok)' : 'var(--danger)'};">${escapeHtml(check.p)} <span style="font-size:11.5px;font-weight:500;">mg/kg</span></div>
+          <div class="lab-meter"><div class="lab-meter-fill" style="width:${pctInRange(check.p, 300, 1500)}%;"></div></div>
+          <div class="lab-limit"><span>≥ 300</span><span>5000 mg/kg</span></div>
+        </div>`,
+        `<div class="lab-metric ${check.okPolen ? '' : 'fail'}">
+          <div class="meta-label">${L('Kestane Poleni', 'Chestnut Pollen', 'Polen de Castaño')}</div>
+          <div class="lab-val" style="color:${check.okPolen ? 'var(--ok)' : 'var(--danger)'};">%${escapeHtml(check.po)}</div>
+          <div class="lab-meter"><div class="lab-meter-fill" style="width:${pctInRange(check.po, 70, 100)}%;"></div></div>
+          <div class="lab-limit"><span>≥ %70</span><span>%100</span></div>
+        </div>`
+      ];
+
+      if (check.hasEl) {
+        cards.push(`<div class="lab-metric ${check.okIletkenlik ? '' : 'fail'}">
+          <div class="meta-label">${L('Elektriksel İletkenlik', 'Conductivity', 'Conductividad')}</div>
+          <div class="lab-val" style="color:${check.okIletkenlik ? 'var(--ok)' : 'var(--danger)'};">${escapeHtml(check.e)} <span style="font-size:11.5px;font-weight:500;">mS/cm</span></div>
+          <div class="lab-meter"><div class="lab-meter-fill" style="width:${pctInRange(check.e, 0.8, 2.5)}%;"></div></div>
+          <div class="lab-limit"><span>≥ 0.8</span><span>3.0 mS/cm</span></div>
+        </div>`);
+      }
+
+      if (check.hasDi) {
+        cards.push(`<div class="lab-metric ${check.okDiastaz ? '' : 'fail'}">
+          <div class="meta-label">${L('Diastaz Sayısı', 'Diastase Number', 'Índice de Diastasa')}</div>
+          <div class="lab-val" style="color:${check.okDiastaz ? 'var(--ok)' : 'var(--danger)'};">${escapeHtml(check.d)}</div>
+          <div class="lab-meter"><div class="lab-meter-fill" style="width:${pctInRange(check.d, 8, 80)}%;"></div></div>
+          <div class="lab-limit"><span>≥ 8</span><span>120</span></div>
+        </div>`);
+      }
+
+      cards.push(
+        `<div class="lab-metric ${check.okHmf ? '' : 'fail'}">
+          <div class="meta-label">HMF (${L('Saflık', 'Purity', 'Pureza')})</div>
+          <div class="lab-val" style="color:${check.okHmf ? 'var(--ok)' : 'var(--danger)'};">${escapeHtml(check.h)} <span style="font-size:11.5px;font-weight:500;">mg/kg</span></div>
+          <div class="lab-meter"><div class="lab-meter-fill" style="width:${pctInRange(check.h, 0, 40)}%;"></div></div>
+          <div class="lab-limit"><span>0</span><span>≤ 40 mg/kg</span></div>
+        </div>`,
+        `<div class="lab-metric ${check.okNem ? '' : 'fail'}">
+          <div class="meta-label">${L('Nem Oranı', 'Moisture', 'Humedad')}</div>
+          <div class="lab-val" style="color:${check.okNem ? 'var(--ok)' : 'var(--danger)'};">%${escapeHtml(check.n)}</div>
+          <div class="lab-meter"><div class="lab-meter-fill" style="width:${pctInRange(check.n, 10, 20)}%;"></div></div>
+          <div class="lab-limit"><span>%10</span><span>≤ %20</span></div>
+        </div>`
+      );
+
+      if (check.hasSk) {
+        cards.push(`<div class="lab-metric ${check.okSakkaroz ? '' : 'fail'}">
+          <div class="meta-label">${L('Sakkaroz', 'Sucrose', 'Sacarosa')}</div>
+          <div class="lab-val" style="color:${check.okSakkaroz ? 'var(--ok)' : 'var(--danger)'};">${escapeHtml(check.s)} <span style="font-size:11.5px;font-weight:500;">g/100g</span></div>
+          <div class="lab-meter"><div class="lab-meter-fill" style="width:${pctInRange(check.s, 0, 5)}%;"></div></div>
+          <div class="lab-limit"><span>0</span><span>≤ 5 g/100g</span></div>
+        </div>`);
+      }
+
+      if (check.hasFg) {
+        cards.push(`<div class="lab-metric ${check.okFruktozGlukoz ? '' : 'fail'}">
+          <div class="meta-label">${L('Fruktoz + Glukoz', 'Fructose + Glucose', 'Fructosa + Glucosa')}</div>
+          <div class="lab-val" style="color:${check.okFruktozGlukoz ? 'var(--ok)' : 'var(--danger)'};">${escapeHtml(check.f)} <span style="font-size:11.5px;font-weight:500;">g/100g</span></div>
+          <div class="lab-meter"><div class="lab-meter-fill" style="width:${pctInRange(check.f, 60, 85)}%;"></div></div>
+          <div class="lab-limit"><span>≥ 60</span><span>100 g/100g</span></div>
+        </div>`);
+      }
 
       return `
         <div class="lab-card">
@@ -3135,30 +3274,7 @@
             ${badgeHtml}
           </div>
           <div class="grid-4">
-            <div class="lab-metric ${check.okProlin ? '' : 'fail'}">
-              <div class="meta-label">${L('Prolin', 'Proline', 'Prolina')}</div>
-              <div class="lab-val" style="color:${check.okProlin ? 'var(--ok)' : 'var(--danger)'};">${escapeHtml(check.p)} <span style="font-size:11.5px;font-weight:500;">mg/kg</span></div>
-              <div class="lab-meter"><div class="lab-meter-fill" style="width:${pctInRange(check.p, 300, 1500)}%;"></div></div>
-              <div class="lab-limit"><span>300</span><span>5000 mg/kg</span></div>
-            </div>
-            <div class="lab-metric ${check.okNem ? '' : 'fail'}">
-              <div class="meta-label">${L('Nem Oranı', 'Moisture', 'Humedad')}</div>
-              <div class="lab-val" style="color:${check.okNem ? 'var(--ok)' : 'var(--danger)'};">%${escapeHtml(check.n)}</div>
-              <div class="lab-meter"><div class="lab-meter-fill" style="width:${pctInRange(check.n, 10, 20)}%;"></div></div>
-              <div class="lab-limit"><span>%10</span><span>≤ %20</span></div>
-            </div>
-            <div class="lab-metric ${check.okHmf ? '' : 'fail'}">
-              <div class="meta-label">HMF (${L('Saflık', 'Purity', 'Pureza')})</div>
-              <div class="lab-val" style="color:${check.okHmf ? 'var(--ok)' : 'var(--danger)'};">${escapeHtml(check.h)} <span style="font-size:11.5px;font-weight:500;">mg/kg</span></div>
-              <div class="lab-meter"><div class="lab-meter-fill" style="width:${pctInRange(check.h, 0, 40)}%;"></div></div>
-              <div class="lab-limit"><span>0</span><span>≤ 40 mg/kg</span></div>
-            </div>
-            <div class="lab-metric ${check.okPolen ? '' : 'fail'}">
-              <div class="meta-label">${L('Kestane Poleni', 'Chestnut Pollen', 'Polen de Castaño')}</div>
-              <div class="lab-val" style="color:${check.okPolen ? 'var(--ok)' : 'var(--danger)'};">%${escapeHtml(check.po)}</div>
-              <div class="lab-meter"><div class="lab-meter-fill" style="width:${pctInRange(check.po, 70, 100)}%;"></div></div>
-              <div class="lab-limit"><span>≥ %70</span><span>%100</span></div>
-            </div>
+            ${cards.join('')}
           </div>
         </div>`;
     }
@@ -3219,12 +3335,15 @@
             const origin = chainRegistered ? bal.uretimYeri : (fbJar.origin || 'Sinop / Erfelek (Tescilli)');
             const canceled = Boolean((chainRegistered && bal.iptalEdildiMi) || (fbJar && fbJar.canceled));
             const txHash = safeTxHash((fbJar && fbJar.txHash) || '');
+            const existingLocalPre = inventory.find(x => x.serial.toUpperCase() === code);
+            const extLab = (fbJar && fbJar.lab) || (existingLocalPre && existingLocalPre.lab) || {};
             const labObj = chainRegistered ? {
+              ...extLab,
               prolin: Number(bal.prolin),
               nem: Number(bal.nemX10) / 10,
               hmf: Number(bal.hmfX10) / 10,
               polen: Number(bal.kestanePoleni)
-            } : fbJar.lab;
+            } : extLab;
 
             if (canceled) {
               setPipelineState(['done', 'done', 'done', 'warn']);
